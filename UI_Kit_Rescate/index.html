@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UI Kit - Sistema de Rescate Animal</title>
+
+    <!-- Hoja de estilos CSS3 puro -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="encabezado">
+        <h1>Design System - Rescate Animal</h1>
+        <p>Biblioteca de componentes UI reutilizables</p>
+        <p>Universidad Técnica de Manabí - Actividad #5</p>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Sección de botones -->
+        <section class="seccion">
+            <h2>1. Componentes: Botones</h2>
+            <p>
+                Botones reutilizables con estados
+                de interacción y estilos corporativos.
+            </p>
+
+            <div class="grupo-botones">
+                <button type="button"
+                        class="btn btn-primario">
+                    Botón Primario
+                </button>
+
+                <button type="button"
+                        class="btn btn-secundario">
+                    Botón Secundario
+                </button>
+
+                <button type="button"
+                        class="btn btn-peligro">
+                    Botón de Peligro
+                </button>
+
+                <button type="button"
+                        class="btn btn-primario"
+                        disabled>
+                    Deshabilitado
+                </button>
+            </div>
+        </section>
+
+        <!-- Sección de formularios -->
+        <section class="seccion">
+            <h2>2. Componentes: Formularios</h2>
+            <p>
+                Campos accesibles con bordes,
+                espaciado y efectos de foco.
+            </p>
+
+            <form action="#" method="get">
+
+                <div class="formulario-grid">
+
+                    <div class="campo-formulario">
+                        <label for="nombre">
+                            Nombre del animal
+                        </label>
+
+                        <input type="text"
+                               id="nombre"
+                               name="nombre"
+                               placeholder="Ejemplo: Firulais"
+                               required
+                               minlength="3">
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="categoria">
+                            Categoría
+                        </label>
+
+                        <select id="categoria"
+                                name="categoria"
+                                required>
+                            <option value="">
+                                Seleccione una categoría
+                            </option>
+                            <option value="perro">Perros</option>
+                            <option value="gato">Gatos</option>
+                            <option value="fauna">
+                                Fauna Silvestre
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="descripcion">
+                        Descripción del rescate
+                    </label>
+
+                    <textarea id="descripcion"
+                              name="descripcion"
+                              rows="4"
+                              placeholder="Describa el estado del animal..."
+                              required></textarea>
+
+                    <small class="texto-ayuda">
+                        Ingrese información clara sobre el rescate.
+                    </small>
+                </div>
+
+                <div class="grupo-botones">
+                    <button type="submit"
+                            class="btn btn-primario">
+                        Validar formulario
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-secundario">
+                        Limpiar campos
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Sección de tarjetas -->
+        <section class="seccion">
+            <h2>3. Componentes: Tarjetas</h2>
+            <p>
+                Tarjetas para visualizar información
+                de animales rescatados.
+            </p>
+
+            <div class="contenedor-tarjetas">
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3 class="tarjeta-titulo">
+                            Max - Perro
+                        </h3>
+
+                        <p class="tarjeta-descripcion">
+                            Animal rescatado con heridas.
+                            Requiere atención veterinaria.
+                        </p>
+
+                        <div class="tarjeta-pie">
+                            <span class="badge badge-alta">
+                                Urgencia Alta
+                            </span>
+
+                            <span class="badge badge-recuperacion">
+                                En recuperación
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3 class="tarjeta-titulo">
+                            Luna - Gato
+                        </h3>
+
+                        <p class="tarjeta-descripcion">
+                            Gato rescatado en buen estado
+                            y disponible para adopción.
+                        </p>
+
+                        <div class="tarjeta-pie">
+                            <span class="badge badge-baja">
+                                Urgencia Baja
+                            </span>
+
+                            <span class="badge badge-adoptado">
+                                Adoptado
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3 class="tarjeta-titulo">
+                            Rocky - Perro
+                        </h3>
+
+                        <p class="tarjeta-descripcion">
+                            Animal encontrado en la vía pública.
+                            Requiere evaluación veterinaria.
+                        </p>
+
+                        <div class="tarjeta-pie">
+                            <span class="badge badge-media">
+                                Urgencia Media
+                            </span>
+
+                            <span class="badge badge-observacion">
+                                En observación
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Sección de badges -->
+        <section class="seccion">
+            <h2>4. Componentes: Badges</h2>
+            <p>
+                Etiquetas visuales para identificar
+                niveles de urgencia y estados.
+            </p>
+
+            <div class="grupo-badges">
+                <span class="badge badge-alta">
+                    Urgencia Alta
+                </span>
+
+                <span class="badge badge-media">
+                    Urgencia Media
+                </span>
+
+                <span class="badge badge-baja">
+                    Urgencia Baja
+                </span>
+
+                <span class="badge badge-recuperacion">
+                    En recuperación
+                </span>
+
+                <span class="badge badge-adoptado">
+                    Adoptado
+                </span>
+
+                <span class="badge badge-observacion">
+                    En observación
+                </span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Universidad Técnica de Manabí</p>
+        <p>Actividad #5 - Desarrollo de Sistemas Informáticos</p>
+        <p>Design System desarrollado con HTML5 y CSS3 puro</p>
+    </footer>
+
+</body>
+</html>
