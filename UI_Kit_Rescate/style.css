@@ -336,11 +336,14 @@ p {
 
 /* Imagen de la tarjeta */
 .tarjeta-imagen {
-    display: block;
     width: 100%;
-    height: 200px;
+    height: 450px;
     object-fit: cover;
+    display: block;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
 }
+
 
 /* Contenido de la tarjeta */
 .tarjeta-contenido {
