@@ -472,9 +472,280 @@ p {
 
 /* Adaptación a celulares */
 @media (max-width: 600px) {
-    .badge {
-        font-size: 0.8rem;
-        padding: 6px 10px;
+    .navegacion-principal ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .navegacion-principal a {
+        text-align: center;
+        padding: 12px;
+    }
+}
+
+
+
+/* =========================================
+   ACTIVIDAD #6 - DISEÑO RESPONSIVO
+   NAVEGACIÓN PRINCIPAL CON FLEXBOX
+   ========================================= */
+
+.navegacion-principal {
+    background-color: var(--color-primario);
+    padding: 12px 20px;
+}
+
+.navegacion-principal ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navegacion-principal a {
+    display: block;
+    padding: 10px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.navegacion-principal a:hover,
+.navegacion-principal a:focus-visible {
+    background-color: #105239;
+    color: #ffffff;
+}
+
+/* Adaptación a dispositivos móviles */
+@media (max-width: 600px) {
+
+    .navegacion-principal ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .navegacion-principal a {
+        text-align: center;
+        padding: 12px;
+    }
+
+}
+
+/* Respetar preferencias de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .navegacion-principal a {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================
+   ACTIVIDAD #6 - COLORES DEL DASHBOARD
+   Azul superior, verde fosforescente inferior
+   ========================================= */
+
+/* Encabezado azul */
+.dashboard .encabezado {
+    background: linear-gradient(135deg, #1265b4, #073b75);
+    border-bottom: 4px solid #a3f12b;
+}
+
+.dashboard .encabezado h1,
+.dashboard .encabezado p {
+    color: #ffffff;
+}
+
+/* Navegación azul */
+.dashboard .navegacion-principal {
+    background-color: #084c8f;
+}
+
+/* Fondo general */
+.dashboard {
+    background-color: #f1f5f8;
+}
+
+/* Tarjetas del resumen */
+.dashboard .contenedor-tarjetas .tarjeta:nth-child(1) {
+    background-color: #dceeff;
+    border: 1px solid #74b6f5;
+}
+
+.dashboard .contenedor-tarjetas .tarjeta:nth-child(2) {
+    background-color: #fff1d2;
+    border: 1px solid #f1bd51;
+}
+
+.dashboard .contenedor-tarjetas .tarjeta:nth-child(3) {
+    background-color: #d9ffc0;
+    border: 1px solid #8fd44f;
+}
+
+/* Títulos de tarjetas */
+.dashboard .tarjeta:nth-child(1) h3 {
+    color: #07569a;
+}
+
+.dashboard .tarjeta:nth-child(2) h3 {
+    color: #835200;
+}
+
+.dashboard .tarjeta:nth-child(3) h3 {
+    color: #255d05;
+}
+
+/* Pie de página verde fosforescente */
+.dashboard .pie-pagina {
+    background-color: #a3f12b;
+    color: #163b08;
+}
+
+/* Adaptación móvil */
+@media (max-width: 600px) {
+    .dashboard .encabezado {
+        padding: 20px 12px;
+    }
+
+    .dashboard .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==========================================
+   ACTIVIDAD #6 - ESTILOS DE PÁGINAS INTERNAS
+   ========================================== */
+
+.pagina-sistema {
+    background-color: #f1f5f8;
+}
+
+/* Encabezado azul */
+.pagina-sistema .encabezado {
+    background: linear-gradient(135deg, #1265b4, #073b75);
+    border-bottom: 4px solid #a3f12b;
+}
+
+.pagina-sistema .encabezado h1,
+.pagina-sistema .encabezado p {
+    color: #ffffff;
+}
+
+/* Navegación azul */
+.pagina-sistema .navegacion-principal {
+    background-color: #084c8f;
+}
+
+/* Pie de página verde fosforescente */
+.pagina-sistema .pie-pagina {
+    background-color: #a3f12b;
+    color: #163b08;
+}
+
+/* Formularios adaptables */
+.pagina-sistema form {
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+}
+
+.pagina-sistema form input[type="text"],
+.pagina-sistema form select,
+.pagina-sistema form textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.pagina-sistema form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.pagina-sistema form input:focus-visible,
+.pagina-sistema form select:focus-visible,
+.pagina-sistema form textarea:focus-visible {
+    outline: 3px solid #1265b4;
+    outline-offset: 2px;
+}
+
+/* Distribución adaptable */
+@media (max-width: 600px) {
+    .pagina-sistema .contenedor {
+        width: 95%;
+    }
+
+    .pagina-sistema form {
+        width: 100%;
+    }
+}
+
+
+
+/* =========================================
+   ACTIVIDAD #6 - TABLA RESPONSIVA DE RESCATES
+   ========================================= */
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabla-rescates {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.tabla-rescates caption {
+    padding: 12px;
+    font-weight: 700;
+    color: #245a81;
+    text-align: left;
+}
+
+.tabla-rescates th {
+    padding: 14px 12px;
+    background-color: #084c8f;
+    color: #ffffff;
+    text-align: left;
+}
+
+.tabla-rescates td {
+    padding: 12px;
+    border-bottom: 1px solid #d5dfe5;
+}
+
+.tabla-rescates tbody tr:nth-child(even) {
+    background-color: #eaf4ff;
+}
+
+.tabla-rescates tbody tr:hover {
+    background-color: #d9ffc0;
+}
+
+/* Adaptación para tabletas y celulares */
+@media (max-width: 768px) {
+    .tabla-rescates th,
+    .tabla-rescates td {
+        padding: 10px;
     }
 }
 
