@@ -1,0 +1,28 @@
+<header class="encabezado">
+  <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+  <p>Gestión integral de rescates y bienestar animal</p>
+</header>
+
+<nav class="navegacion" aria-label="Navegación principal">
+  <a routerLink="/" routerLinkActive="activo"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Dashboard
+  </a>
+
+  <a routerLink="/reportar" routerLinkActive="activo">
+    Reportar rescate
+  </a>
+
+  <a routerLink="/rescates" routerLinkActive="activo">
+    Casos registrados
+  </a>
+</nav>
+
+<main class="contenedor">
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  <p>Universidad Técnica de Manabí</p>
+  <p>Tecnologías de la Información | Proyecto Full Stack 2026</p>
+</footer>

@@ -1,0 +1,72 @@
+<section class="bienvenida">
+  <div>
+    <span class="etiqueta">BIENESTAR ANIMAL</span>
+
+    <h2>Protegiendo vidas, brindando nuevas oportunidades</h2>
+
+    <p>
+      Administra los casos de rescate, supervisa su recuperación
+      y promueve la adopción responsable.
+    </p>
+
+    <a routerLink="/reportar" class="boton">
+      + Registrar nuevo rescate
+    </a>
+  </div>
+
+  <img src="img/max.jpeg" alt="Perro rescatado">
+</section>
+
+<div class="titulo-resumen">
+  <h2>Resumen general del refugio</h2>
+  <button class="actualizar" (click)="cargar()"
+          [disabled]="cargando()">
+    Actualizar datos
+  </button>
+</div>
+
+@if (cargando()) {
+  <p role="status">Consultando base de datos...</p>
+} @else if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else {
+
+  <section class="tarjetas">
+
+    <article class="tarjeta">
+      <img src="img/max.jpeg" alt="Perro rescatado">
+      <div class="contenido">
+        <h3>Total de casos registrados</h3>
+        <strong>{{ total() }}</strong>
+        <p>Animales registrados en el sistema</p>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <img src="img/luna.jpeg" alt="Gata en recuperación">
+      <div class="contenido">
+        <h3>En tratamiento o recuperación</h3>
+        <strong>{{ recuperacion() }}</strong>
+        <p>Animales bajo atención</p>
+      </div>
+    </article>
+
+    <article class="tarjeta">
+      <img src="img/rocky.jpeg" alt="Perro en adopción">
+      <div class="contenido">
+        <h3>Animales adoptados</h3>
+        <strong>{{ adoptados() }}</strong>
+        <p>Casos de adopción exitosa</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="urgencia">
+    <strong>{{ urgentes() }}</strong>
+    casos de urgencia alta no adoptados.
+
+    <a routerLink="/rescates">Consultar casos</a>
+  </section>
+
+}

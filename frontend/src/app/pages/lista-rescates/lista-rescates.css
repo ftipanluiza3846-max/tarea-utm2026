@@ -1,0 +1,185 @@
+.panel {
+  background: white;
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cabecera h2 {
+  color: #176b4d;
+  margin: 0 0 10px;
+}
+
+.cabecera p {
+  color: #52636a;
+}
+
+.nuevo {
+  background: #176b4d;
+  color: white;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.filtros {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.filtros input,
+.filtros select,
+.actualizar {
+  padding: 12px;
+  border: 1px solid #c7d2d9;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.actualizar {
+  cursor: pointer;
+  color: #176b4d;
+}
+
+.total {
+  font-weight: bold;
+  color: #52636a;
+}
+
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #176b4d;
+  color: white;
+  text-align: left;
+  padding: 14px 12px;
+}
+
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e1e8e5;
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f4f7f6;
+}
+
+.capitalizar,
+.nivel {
+  text-transform: capitalize;
+}
+
+.nivel {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.alta {
+  background: #fee2e2;
+  color: #b42332;
+}
+
+.media {
+  background: #fff1c9;
+  color: #946200;
+}
+
+.baja {
+  background: #dcfce7;
+  color: #18794e;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+.editar,
+.eliminar {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  color: white;
+}
+
+.editar {
+  background: #245a81;
+}
+
+.eliminar {
+  background: #b42332;
+}
+
+.eliminar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+details {
+  margin-top: 6px;
+  max-width: 240px;
+}
+
+summary {
+  cursor: pointer;
+  color: #245a81;
+}
+
+.vacio {
+  text-align: center;
+  color: #52636a;
+  padding: 30px;
+}
+
+.exito,
+.error {
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.exito {
+  background: #dcfce7;
+  color: #176b4d;
+}
+
+.error {
+  background: #fee2e2;
+  color: #b42332;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 15px;
+  }
+}

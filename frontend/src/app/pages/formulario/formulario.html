@@ -1,0 +1,133 @@
+<section class="panel">
+
+  <div class="cabecera">
+    <h2>
+      {{ id === null
+        ? 'Registro de nuevo rescate'
+        : 'Actualizar rescate' }}
+    </h2>
+
+    <p>Complete la información del animal rescatado.</p>
+  </div>
+
+  @if (mensaje()) {
+    <div class="exito" role="status">
+      {{ mensaje() }}
+      <a routerLink="/rescates">Ver casos registrados</a>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error" role="alert">{{ error() }}</div>
+  }
+
+  @if (cargando()) {
+    <p role="status">Consultando información...</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+
+    <div class="campo">
+      <label for="nombre">Nombre del animal *</label>
+      <input id="nombre" formControlName="nombre"
+             placeholder="Ejemplo: Luna"
+             maxlength="100" required>
+
+      @if (form.controls.nombre.touched &&
+           form.controls.nombre.invalid) {
+        <small>Ingrese al menos 3 caracteres.</small>
+      }
+    </div>
+
+    <div class="fila">
+
+      <div class="campo">
+        <label for="categoria">Categoría *</label>
+        <select id="categoria" formControlName="categoria"
+                required>
+          <option value="">Seleccione</option>
+          <option value="perro">Perro</option>
+          <option value="gato">Gato</option>
+          <option value="fauna">Fauna silvestre</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="urgencia">Nivel de urgencia *</label>
+        <select id="urgencia" formControlName="urgencia"
+                required>
+          <option value="">Seleccione</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Descripción del rescate *</label>
+
+      <textarea id="descripcion"
+                formControlName="descripcion"
+                rows="5"
+                maxlength="1000"
+                placeholder="Describa el estado del animal..."
+                required></textarea>
+
+      @if (form.controls.descripcion.touched &&
+           form.controls.descripcion.invalid) {
+        <small>Ingrese al menos 10 caracteres.</small>
+      }
+    </div>
+
+    <div class="fila">
+
+      <div class="campo">
+        <label for="estado">Estado actual *</label>
+
+        <select id="estado" formControlName="estado"
+                required>
+          <option value="rescatado">Rescatado</option>
+          <option value="en_tratamiento">En tratamiento</option>
+          <option value="en_recuperacion">En recuperación</option>
+          <option value="en_observacion">En observación</option>
+          <option value="disponible_adopcion">Disponible para adopción</option>
+          <option value="adoptado">Adoptado</option>
+          <option value="atencion_especializada">Atención especializada</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="responsable">Responsable</label>
+
+        <input id="responsable"
+               formControlName="responsable"
+               maxlength="100"
+               placeholder="Nombre del responsable">
+      </div>
+
+    </div>
+
+    <div class="acciones">
+
+      <button type="submit" class="guardar"
+              [disabled]="guardando() || cargando() ||
+                          form.disabled">
+        {{ guardando() ? 'Guardando...' : 'Guardar rescate' }}
+      </button>
+
+      @if (id === null) {
+        <button type="button" class="limpiar"
+                [disabled]="guardando()"
+                (click)="limpiar()">
+          Limpiar formulario
+        </button>
+      }
+
+      <a routerLink="/rescates" class="limpiar">Ver casos</a>
+
+    </div>
+
+  </form>
+</section>

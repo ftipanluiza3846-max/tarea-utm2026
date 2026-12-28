@@ -1,0 +1,132 @@
+<section class="panel">
+
+  <div class="cabecera">
+    <div>
+      <h2>Casos de rescate registrados</h2>
+      <p>Consulta y administra los animales del refugio.</p>
+    </div>
+
+    <a routerLink="/reportar" class="nuevo">
+      + Nuevo rescate
+    </a>
+  </div>
+
+  <div class="filtros">
+
+    <input #buscar
+           aria-label="Buscar rescates"
+           placeholder="Buscar por nombre o categoría..."
+           (input)="busqueda.set(buscar.value)">
+
+    <select #urgencia
+            aria-label="Filtrar por urgencia"
+            (change)="filtroUrgencia.set(urgencia.value)">
+      <option value="">Todas las urgencias</option>
+      <option value="alta">Alta</option>
+      <option value="media">Media</option>
+      <option value="baja">Baja</option>
+    </select>
+
+    <button class="actualizar"
+            (click)="cargar()"
+            [disabled]="cargando()">
+      Actualizar
+    </button>
+
+  </div>
+
+  @if (mensaje()) {
+    <p class="exito" role="status">{{ mensaje() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p role="status">Cargando registros...</p>
+  } @else if (!error() || casos().length > 0) {
+
+    <p class="total">
+      {{ filtrados().length }} de {{ casos().length }} registros
+    </p>
+
+    <div class="tabla-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Animal</th>
+            <th>Categoría</th>
+            <th>Urgencia</th>
+            <th>Estado</th>
+            <th>Responsable</th>
+            <th>Fecha de registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (caso of filtrados(); track caso.id) {
+
+            <tr>
+              <td>{{ caso.id }}</td>
+
+              <td>
+                <strong>{{ caso.nombre }}</strong>
+                <details>
+                  <summary>Ver descripción</summary>
+                  {{ caso.descripcion }}
+                </details>
+              </td>
+
+              <td class="capitalizar">
+                {{ caso.categoria }}
+              </td>
+
+              <td>
+                <span class="nivel"
+                      [class.alta]="caso.urgencia === 'alta'"
+                      [class.media]="caso.urgencia === 'media'"
+                      [class.baja]="caso.urgencia === 'baja'">
+                  {{ caso.urgencia }}
+                </span>
+              </td>
+
+              <td>{{ estadoLegible(caso.estado) }}</td>
+              <td>{{ caso.responsable || 'Sin asignar' }}</td>
+              <td>{{ caso.creado_en | date:'dd/MM/yyyy' }}</td>
+
+              <td>
+                <div class="acciones">
+                  <a class="editar"
+                     [routerLink]="['/editar', caso.id]">
+                    Editar
+                  </a>
+
+                  <button class="eliminar"
+                          [disabled]="eliminando() !== null"
+                          (click)="eliminar(caso)">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="8" class="vacio">
+                No se encontraron rescates.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+      </table>
+    </div>
+  }
+
+</section>
