@@ -31,6 +31,17 @@ export class Rescates {
 
   private http = inject(HttpClient);
   private api = '/api/v1/rescates';
+  private apiKey = '';
+
+  configurarClave(clave: string) {
+    this.apiKey = clave.trim();
+  }
+
+  private cabeceras(): Record<string, string> {
+    return this.apiKey
+      ? { 'X-API-Key': this.apiKey }
+      : {};
+  }
 
   salud() {
     return this.http.get<{
@@ -65,20 +76,31 @@ export class Rescates {
   }
 
   obtener(id: number) {
-    return this.http.get<Rescate>(`${this.api}/${id}`);
+    return this.http.get<Rescate>(
+      `${this.api}/${id}`
+    );
   }
 
   crear(rescate: RescateEntrada) {
-    return this.http.post<Rescate>(this.api, rescate);
+    return this.http.post<Rescate>(
+      this.api,
+      rescate,
+      { headers: this.cabeceras() }
+    );
   }
 
   actualizar(id: number, rescate: RescateEntrada) {
     return this.http.put<Rescate>(
-      `${this.api}/${id}`, rescate
+      `${this.api}/${id}`,
+      rescate,
+      { headers: this.cabeceras() }
     );
   }
 
   eliminar(id: number) {
-    return this.http.delete<void>(`${this.api}/${id}`);
+    return this.http.delete<void>(
+      `${this.api}/${id}`,
+      { headers: this.cabeceras() }
+    );
   }
-}
+}   

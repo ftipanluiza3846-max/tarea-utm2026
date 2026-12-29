@@ -74,3 +74,42 @@ footer p {
     text-align: center;
   }
 }
+
+.gestion {
+  background: white;
+  padding: 12px 24px;
+  border-bottom: 1px solid #dce6e0;
+}
+
+.gestion summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #176b4d;
+}
+
+.gestion-contenido {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 12px;
+}
+
+.gestion input,
+.gestion button {
+  padding: 10px;
+  border: 1px solid #c7d2d9;
+  border-radius: 6px;
+}
+
+.gestion button {
+  background: #176b4d;
+  color: white;
+  cursor: pointer;
+}
+
+.gestion p {
+  width: 100%;
+  font-size: 13px;
+  color: #52636a;
+}

@@ -17,6 +17,38 @@
     Casos registrados
   </a>
 </nav>
+<details class="gestion">
+
+  <summary>Acceso de gestión</summary>
+
+  <div class="gestion-contenido">
+
+    <label for="clave">Clave API</label>
+
+    <input #clave id="clave"
+           type="password"
+           autocomplete="off"
+           placeholder="Ingrese la clave de gestión">
+
+    <button type="button"
+            (click)="guardarClave(clave.value); clave.value = ''">
+      Aplicar clave
+    </button>
+
+    <button type="button" (click)="borrarClave()">
+      Quitar clave
+    </button>
+
+    @if (claveConfigurada()) {
+      <span role="status">
+        Clave configurada para esta sesión.
+      </span>
+    }
+
+    <p>La consulta es pública. Los cambios requieren autorización.</p>
+
+  </div>
+</details>
 
 <main class="contenedor">
   <router-outlet></router-outlet>
